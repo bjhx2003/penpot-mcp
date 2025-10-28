@@ -42,7 +42,8 @@ function connectToMcpServer(): void {
     }
 
     try {
-        ws = new WebSocket("ws://localhost:4402");
+        const serverUrl = import.meta.env.VITE_WEBSOCKET_URL || "ws://localhost:4402";
+        ws = new WebSocket(serverUrl);
         updateConnectionStatus("Connecting...", false);
 
         ws.onopen = () => {
