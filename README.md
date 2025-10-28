@@ -42,6 +42,38 @@ This repository is a monorepo containing four main components:
 The core components are written in TypeScript, rendering interactions with the
 Penpot Plugin API both natural and type-safe.
 
+## Custom Server Configuration
+
+This fork supports connecting to remote MCP servers via environment variables.
+
+### Plugin Configuration
+
+Configure WebSocket server URL in `penpot-plugin/.env`:
+
+```bash
+# Connect to local server (default)
+VITE_WEBSOCKET_URL=ws://localhost:4402
+
+# Connect to remote server
+VITE_WEBSOCKET_URL=ws://192.168.1.100:4402
+VITE_WEBSOCKET_URL=wss://your-domain.com:4402
+```
+
+### Use Cases
+
+- **WSL Environment**: Connect to Windows host from WSL
+- **Remote Development**: Connect to development server on different machine
+- **Production Deployment**: Connect to production MCP server
+
+### Build and Run
+
+```bash
+# After configuring .env, build and start
+npm run bootstrap
+```
+
+The plugin will automatically use the configured server URL when connecting.
+
 
 ## Usage
 
