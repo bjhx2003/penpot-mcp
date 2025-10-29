@@ -42,13 +42,17 @@ This repository is a monorepo containing four main components:
 The core components are written in TypeScript, rendering interactions with the
 Penpot Plugin API both natural and type-safe.
 
-## Custom Server Configuration
+## 🚀 Fork Enhancements
 
-This fork supports connecting to remote MCP servers via environment variables.
+This fork includes several enhancements to improve the original Penpot MCP server experience:
 
-### Plugin Configuration
+### 📍 Remote Server Configuration
 
-Configure WebSocket server URL in `penpot-plugin/.env`:
+Configure WebSocket server URL via environment variables for flexible deployment scenarios.
+
+#### Plugin Configuration
+
+Create `penpot-plugin/.env`:
 
 ```bash
 # Connect to local server (default)
@@ -59,21 +63,45 @@ VITE_WEBSOCKET_URL=ws://192.168.1.100:4402
 VITE_WEBSOCKET_URL=wss://your-domain.com:4402
 ```
 
-### Use Cases
+#### Use Cases
 
-- **WSL Environment**: Connect to Windows host from WSL
+- **WSL Environment**: Connect from WSL to Windows host
 - **Remote Development**: Connect to development server on different machine
 - **Production Deployment**: Connect to production MCP server
+- **Docker Deployment**: Connect to containerized MCP server
 
-### Build and Run
+### 🔌 Connection Reliability Improvements
+
+Enhanced WebSocket connection management for better stability.
+
+#### Automatic Connection Cleanup
+
+- **Page Unload Handling**: Automatically closes WebSocket when browser page is closed or refreshed
+- **Prevents Connection Residue**: Avoids "broken pipe" errors and task timeouts
+- **Clean Reconnection**: Ensures reliable reconnection on subsequent plugin usage
+
+#### Technical Details
+
+```typescript
+// Added page unload event listener
+window.addEventListener('beforeunload', () => {
+    if (ws && ws.readyState === WebSocket.OPEN) {
+        ws.close();
+    }
+});
+```
+
+### 📋 Enhanced Usage
 
 ```bash
-# After configuring .env, build and start
+# Configure your environment variables in penpot-plugin/.env
+# Then build and start as usual
 npm run bootstrap
 ```
 
-The plugin will automatically use the configured server URL when connecting.
+The plugin will automatically use the configured server URL and handle connection cleanup properly.
 
+---
 
 ## Usage
 
