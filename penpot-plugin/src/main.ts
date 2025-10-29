@@ -91,3 +91,10 @@ window.addEventListener("message", (event) => {
         sendTaskResponse(event.data.response);
     }
 });
+
+// 页面卸载时主动断开连接
+window.addEventListener('beforeunload', () => {
+    if (ws && ws.readyState === WebSocket.OPEN) {
+        ws.close();
+    }
+});
